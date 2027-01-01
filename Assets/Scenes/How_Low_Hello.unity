@@ -10701,8 +10701,10 @@ RectTransform:
   - {fileID: 206922176}
   - {fileID: 1978252563}
   - {fileID: 204525394}
+  - {fileID: 2100000102}
   - {fileID: 661402633}
   - {fileID: 1656024299}
+  - {fileID: 2100000202}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -11005,9 +11007,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   midiFileImporter: {fileID: 1349543822}
   trackIndex: 5
-  noteTheme: 3
+  midiTrackIndex: 5
+  noteTheme: 4
   noteSpawner: {fileID: 1664506328}
   noteMissLine: {fileID: 2042360929}
+  judgeLine: {fileID: 1606419101}
   trackKey: 307
   trackEffect: {fileID: 0}
   timingErrorText: {fileID: 661402634}
@@ -11016,7 +11020,7 @@ MonoBehaviour:
   goodMaterial: {fileID: 2100000, guid: a2d63e661aba0a448bf3939783d49b36, type: 2}
   missMaterial: {fileID: 2100000, guid: 8dba951efabcd5b40a1acc8bf6b026cd, type: 2}
   trackEffectDuration: 0.1
-  autoHit: 0
+  autoHit: 1
   notePrefab: {fileID: 3430834761237594686, guid: bd4485fa4112e32428359902710d22b6,
     type: 3}
 --- !u!1 &389124184
@@ -27405,9 +27409,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   midiFileImporter: {fileID: 1349543822}
   trackIndex: 4
+  midiTrackIndex: 0
   noteTheme: 3
   noteSpawner: {fileID: 1664506328}
   noteMissLine: {fileID: 2042360929}
+  judgeLine: {fileID: 792684164}
   trackKey: 308
   trackEffect: {fileID: 0}
   timingErrorText: {fileID: 661402634}
@@ -27416,7 +27422,7 @@ MonoBehaviour:
   goodMaterial: {fileID: 2100000, guid: a2d63e661aba0a448bf3939783d49b36, type: 2}
   missMaterial: {fileID: 2100000, guid: 8dba951efabcd5b40a1acc8bf6b026cd, type: 2}
   trackEffectDuration: 0.1
-  autoHit: 0
+  autoHit: 1
   notePrefab: {fileID: 3430834761237594686, guid: bd4485fa4112e32428359902710d22b6,
     type: 3}
 --- !u!1 &1010764802
@@ -37711,8 +37717,8 @@ MonoBehaviour:
   songDelayInSeconds: 0
   marginOfError: 0.1
   inputDelayInMilliseconds: 10
-  noteOffsetInMilliseconds: 200
-  noteTime: 0.75
+  noteOffsetInMilliseconds: 100
+  noteTime: 0.5
 --- !u!82 &1141403324
 AudioSource:
   m_ObjectHideFlags: 0
@@ -47753,9 +47759,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   midiFileImporter: {fileID: 1349543822}
   trackIndex: 3
+  midiTrackIndex: 4
   noteTheme: 2
   noteSpawner: {fileID: 1664506328}
   noteMissLine: {fileID: 1408961256}
+  judgeLine: {fileID: 0}
   trackKey: 108
   trackEffect: {fileID: 1470807186}
   timingErrorText: {fileID: 661402634}
@@ -47764,7 +47772,7 @@ MonoBehaviour:
   goodMaterial: {fileID: 2100000, guid: a2d63e661aba0a448bf3939783d49b36, type: 2}
   missMaterial: {fileID: 2100000, guid: 8dba951efabcd5b40a1acc8bf6b026cd, type: 2}
   trackEffectDuration: 0.1
-  autoHit: 0
+  autoHit: 1
   notePrefab: {fileID: 3430834761237594686, guid: bd4485fa4112e32428359902710d22b6,
     type: 3}
 --- !u!1 &1222362001
@@ -47989,6 +47997,12 @@ MonoBehaviour:
   ticksPerQuarter: 480
   midiTracks: []
   levelPath: Introduction
+  difficulties:
+  - name: EASY
+    levelPath: Introduction
+  - name: HARD
+    levelPath: Introduction/Hard
+  defaultDifficulty: 1
   detectLongNotesByDuration: 1
   minimumLongNoteBeats: 1
   splitTracksByPitch: 1
@@ -53800,9 +53814,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   midiFileImporter: {fileID: 1349543822}
   trackIndex: 0
+  midiTrackIndex: 1
   noteTheme: 0
   noteSpawner: {fileID: 1664506328}
   noteMissLine: {fileID: 1408961256}
+  judgeLine: {fileID: 0}
   trackKey: 97
   trackEffect: {fileID: 589975746}
   timingErrorText: {fileID: 661402634}
@@ -53811,7 +53827,7 @@ MonoBehaviour:
   goodMaterial: {fileID: 2100000, guid: a2d63e661aba0a448bf3939783d49b36, type: 2}
   missMaterial: {fileID: 2100000, guid: 8dba951efabcd5b40a1acc8bf6b026cd, type: 2}
   trackEffectDuration: 0.1
-  autoHit: 0
+  autoHit: 1
   notePrefab: {fileID: 3430834761237594686, guid: bd4485fa4112e32428359902710d22b6,
     type: 3}
 --- !u!1 &1606419100
@@ -63793,7 +63809,8 @@ MonoBehaviour:
   - {fileID: 3430834761237594686, guid: bd4485fa4112e32428359902710d22b6, type: 3}
   - {fileID: 3430834761237594686, guid: bd4485fa4112e32428359902710d22b6, type: 3}
   - {fileID: 3430834761237594686, guid: bd4485fa4112e32428359902710d22b6, type: 3}
-  - {fileID: 3430834761237594686, guid: bd4485fa4112e32428359902710d22b6, type: 3}
+  - {fileID: 3430834761237594686, guid: b4d49cbb46cb4a1fa7d31c7a3967bc3c, type: 3}
+  - {fileID: 3430834761237594686, guid: f67bfe81e43741ccb68ae03efc8a3922, type: 3}
   noteSpawnPoints:
   - {fileID: 344403241}
   - {fileID: 1607080811}
@@ -63802,6 +63819,16 @@ MonoBehaviour:
   - {fileID: 196346695}
   - {fileID: 1208192739}
   longNoteMaterial: {fileID: 0}
+  longNoteMaterials:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 2100000, guid: eb053d23a3ec4d8386d959ccd6a1acaa, type: 2}
+  - {fileID: 2100000, guid: 3d3af6c417a843f2bda63ee0f4a89c2c, type: 2}
+  referenceTrackIndex: 0
+  referenceJudgeLine: {fileID: 379492169}
+  referenceMissLine: {fileID: 1408961256}
+  judgeLineOffset: 0.0307
 --- !u!1 &1670143463
 GameObject:
   m_ObjectHideFlags: 0
@@ -63931,9 +63958,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   midiFileImporter: {fileID: 1349543822}
   trackIndex: 1
+  midiTrackIndex: 2
   noteTheme: 0
   noteSpawner: {fileID: 1664506328}
   noteMissLine: {fileID: 1408961256}
+  judgeLine: {fileID: 0}
   trackKey: 115
   trackEffect: {fileID: 1181008655}
   timingErrorText: {fileID: 661402634}
@@ -63942,7 +63971,7 @@ MonoBehaviour:
   goodMaterial: {fileID: 2100000, guid: a2d63e661aba0a448bf3939783d49b36, type: 2}
   missMaterial: {fileID: 2100000, guid: 8dba951efabcd5b40a1acc8bf6b026cd, type: 2}
   trackEffectDuration: 0.1
-  autoHit: 0
+  autoHit: 1
   notePrefab: {fileID: 3430834761237594686, guid: bd4485fa4112e32428359902710d22b6,
     type: 3}
 --- !u!1 &1818583206
@@ -69034,9 +69063,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   midiFileImporter: {fileID: 1349543822}
   trackIndex: 2
+  midiTrackIndex: 3
   noteTheme: 1
   noteSpawner: {fileID: 1664506328}
   noteMissLine: {fileID: 1408961256}
+  judgeLine: {fileID: 0}
   trackKey: 107
   trackEffect: {fileID: 2021051652}
   timingErrorText: {fileID: 661402634}
@@ -69045,7 +69076,7 @@ MonoBehaviour:
   goodMaterial: {fileID: 2100000, guid: a2d63e661aba0a448bf3939783d49b36, type: 2}
   missMaterial: {fileID: 2100000, guid: 8dba951efabcd5b40a1acc8bf6b026cd, type: 2}
   trackEffectDuration: 0.1
-  autoHit: 0
+  autoHit: 1
   notePrefab: {fileID: 3430834761237594686, guid: bd4485fa4112e32428359902710d22b6,
     type: 3}
 --- !u!1 &1955781955
@@ -69101,7 +69132,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9b6837b5cf1d09d49abe75b60df221f6, type: 2}
+  - {fileID: 2100000, guid: 54405c77e80b43cfb0d36d36ae3fef0c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -79307,6 +79338,120 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
     vectorLabel1_3: W
+--- !u!1 &2100000101
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2100000102}
+  - component: {fileID: 2100000103}
+  m_Layer: 5
+  m_Name: Judgement Display
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2100000102
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2100000101}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 311481460}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 1}
+  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchoredPosition: {x: 0, y: -32}
+  m_SizeDelta: {x: 460, y: 180}
+  m_Pivot: {x: 0.5, y: 1}
+--- !u!114 &2100000103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2100000101}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edf52a264eaa4ca3be2b890dece99fb7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  font: {fileID: 11400000, guid: 9ab8faa868a9cc8449a5a8af3c0503be, type: 2}
+  panelColor: {r: 0.1, g: 0.13, b: 0.18, a: 0.92}
+  labelColor: {r: 0.62, g: 0.7, b: 0.78, a: 0.5}
+  comboColor: {r: 0.9, g: 0.94, b: 0.97, a: 0.88}
+  comboZeroColor: {r: 0.9, g: 0.94, b: 0.97, a: 0.08}
+  timingColor: {r: 0.68, g: 0.74, b: 0.8, a: 0.75}
+  perfectColor: {r: 1, g: 0.83, b: 0.38, a: 1}
+  greatColor: {r: 0.47, g: 0.93, b: 0.62, a: 1}
+  goodColor: {r: 0.42, g: 0.7, b: 1, a: 1}
+  missColor: {r: 1, g: 0.38, b: 0.42, a: 1}
+  judgementHoldTime: 0.35
+  judgementFadeTime: 0.3
+--- !u!1 &2100000201
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2100000202}
+  - component: {fileID: 2100000203}
+  m_Layer: 5
+  m_Name: Pause Menu
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2100000202
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2100000201}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 311481460}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &2100000203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2100000201}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27178962024246ac89c34c6cc655c818, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  pausePanel: {fileID: 1656024298}
+  continueButton: {fileID: 901233247}
+  retryButton: {fileID: 250170749}
+  midiFileImporter: {fileID: 1349543822}
+  songTitleText: {fileID: 1371550238}
+  difficultySelectorOffset: {x: 0, y: -305}
 --- !u!199 &79944578674618635
 ParticleSystemRenderer:
   serializedVersion: 6
