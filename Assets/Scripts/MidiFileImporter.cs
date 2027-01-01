@@ -66,6 +66,14 @@ public class MidiTrack
     }
 }
 
+[Serializable]
+public class DifficultyLevel
+{
+    public string name;
+    [Tooltip("StreamingAssets 下的谱面文件夹")]
+    public string levelPath;
+}
+
 public class MidiFileImporter : MonoBehaviour
 {
     [Header("MIDI导入设置")]
@@ -74,7 +82,33 @@ public class MidiFileImporter : MonoBehaviour
 
     [Header("导入的MIDI数据")]
     public List<MidiTrack> midiTracks = new List<MidiTrack>();
+    [Tooltip("未配置难度时使用的谱面文件夹")]
     public string levelPath = "Level 1";
+
+    [Header("难度")]
+    [Tooltip("配置后按所选难度的文件夹加载谱面，覆盖 levelPath。")]
+    public List<DifficultyLevel> difficulties = new List<DifficultyLevel>();
+    [Tooltip("游戏启动时的难度索引")]
+    public int defaultDifficulty;
+
+    // 静态保存，重新加载场景后保留暂停菜单里选择的难度。
+    private static int selectedDifficulty = -1;
+
+    public int CurrentDifficulty { get; private set; } = -1;
+
+    public string CurrentDifficultyName =>
+        CurrentDifficulty >= 0 && CurrentDifficulty < difficulties.Count ? difficulties[CurrentDifficulty].name : null;
+
+    public static void SelectDifficulty(int index)
+    {
+        selectedDifficulty = index;
+    }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetSelectedDifficulty()
+    {
+        selectedDifficulty = -1;
+    }
 
     [Header("长音符识别")]
     [Tooltip("按 MIDI Note On/Off 的时值识别长音符。文件名含 (long) 时，所有有效音符都作为长音符。")]
@@ -108,6 +142,14 @@ public class MidiFileImporter : MonoBehaviour
 
     private void Awake()
     {
+        if (difficulties.Count > 0)
+        {
+            CurrentDifficulty = selectedDifficulty >= 0 && selectedDifficulty < difficulties.Count
+                ? selectedDifficulty
+                : Mathf.Clamp(defaultDifficulty, 0, difficulties.Count - 1);
+            levelPath = difficulties[CurrentDifficulty].levelPath;
+        }
+
         // 在 Awake 加载，保证 TrackObject.Start 能读到 midiTracks。
         LoadAllMidiFiles();
     }

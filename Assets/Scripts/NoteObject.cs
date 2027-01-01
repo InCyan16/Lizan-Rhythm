@@ -5,16 +5,22 @@ public class NoteObject : MonoBehaviour
     [SerializeField] private GameObject hitVfx;
 
     private Vector3 _spawnPosition;
-    private Vector3 _missPosition;
+    private Vector3 _hitPosition;
     private double _moveStartTime;
+    private double _hitTime;
     private double _missTime;
     private bool _isInitialized;
 
-    public void Initialize(Vector3 spawnPosition, Vector3 missPosition, double moveStartTime, double missTime)
+    /// <summary>
+    /// 音符在 moveStartTime 位于生成点，在 hitTime 到达判定位置，之后以同样的速度继续走到 missTime。
+    /// </summary>
+    public void Initialize(Vector3 spawnPosition, Vector3 hitPosition,
+        double moveStartTime, double hitTime, double missTime)
     {
         _spawnPosition = spawnPosition;
-        _missPosition = missPosition;
+        _hitPosition = hitPosition;
         _moveStartTime = moveStartTime;
+        _hitTime = hitTime;
         _missTime = missTime;
         _isInitialized = true;
 
@@ -29,15 +35,22 @@ public class NoteObject : MonoBehaviour
         UpdatePosition(SongManager.Instance.GetInputAudioTime());
     }
 
+    /// <summary>音符是否已经离开生成点开始移动。</summary>
+    public bool HasStartedMoving(double audioTime)
+    {
+        return audioTime >= _moveStartTime;
+    }
+
     public Vector3 GetPositionAtTime(double audioTime)
     {
         // 使用与轨道判定相同的音频时钟，保持移动速度与帧率无关。
-        double duration = _missTime - _moveStartTime;
-        float progress = duration <= 0.0
-            ? 1f
-            : Mathf.Clamp01((float)((audioTime - _moveStartTime) / duration));
+        double fallDuration = _hitTime - _moveStartTime;
+        if (fallDuration <= 0.0)
+            return _hitPosition;
 
-        return Vector3.Lerp(_spawnPosition, _missPosition, progress);
+        double clampedTime = System.Math.Min(System.Math.Max(audioTime, _moveStartTime), _missTime);
+        float progress = (float)((clampedTime - _moveStartTime) / fallDuration);
+        return Vector3.LerpUnclamped(_spawnPosition, _hitPosition, progress);
     }
 
     public void UpdatePosition(double audioTime)
@@ -69,7 +82,7 @@ public class NoteObject : MonoBehaviour
         // TrackObject can run before this object's Update in the Miss frame.
         // Snap first so the note is at the requested position at judgement time.
         if (_isInitialized)
-            transform.position = _missPosition;
+            transform.position = GetPositionAtTime(_missTime);
 
         Destroy(gameObject);
     }
